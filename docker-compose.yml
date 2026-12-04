@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: tienda
+      POSTGRES_USER: tienda
+      POSTGRES_PASSWORD: tienda123
+  web:
+    build: ./app
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
