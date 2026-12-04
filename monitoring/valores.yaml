@@ -1,0 +1,11 @@
+grafana:
+  adminPassword: admin123
+  service:
+    type: NodePort
+alertmanager:
+  enabled: true
+prometheus:
+  prometheusSpec:
+    resources:
+      requests:
+        memory: 400Mi

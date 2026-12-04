@@ -1,0 +1,25 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: alertas-tienda
+  namespace: monitoring
+  labels:
+    release: monitoreo
+spec:
+  groups:
+  - name: tienda
+    rules:
+    - alert: TiendaConMenosDe3Copias
+      expr: kube_deployment_status_replicas_available{deployment="web", namespace="default"} < 3
+      for: 30s
+      labels:
+        severity: critical
+      annotations:
+        summary: "La tienda tiene menos de 3 copias funcionando"
+    - alert: TiendaCaida
+      expr: kube_deployment_status_replicas_available{deployment="web", namespace="default"} == 0
+      for: 15s
+      labels:
+        severity: critical
+      annotations:
+        summary: "La tienda está caída, no hay ninguna copia"

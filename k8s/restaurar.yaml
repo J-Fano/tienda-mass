@@ -1,0 +1,36 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: restaurar-prueba
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: restaurar
+        image: postgres:16
+        env:
+        - name: PGPASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: db-secreto
+              key: DB_PASSWORD
+        command: ["/bin/sh", "-c"]
+        args:
+        - |
+          echo "Respaldos disponibles:"
+          ls -lh /respaldos
+          ULTIMO=$(ls -t /respaldos/*.sql | head -1)
+          echo "Restaurando desde: $ULTIMO"
+          psql -h db -U tienda -d postgres -c "DROP DATABASE IF EXISTS tienda_prueba;" -c "CREATE DATABASE tienda_prueba;"
+          psql -h db -U tienda -d tienda_prueba -q -f $ULTIMO
+          echo "Productos recuperados:"
+          psql -h db -U tienda -d tienda_prueba -c "SELECT id, nombre, precio FROM productos ORDER BY id;"
+        volumeMounts:
+        - name: respaldos
+          mountPath: /respaldos
+      volumes:
+      - name: respaldos
+        persistentVolumeClaim:
+          claimName: respaldos
