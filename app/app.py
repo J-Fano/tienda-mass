@@ -121,4 +121,5 @@ def vaciar():
 def salud():
     return "ok"
 
-iniciar_db()
+if os.getenv("SKIP_DB_INIT") != "1":
+    iniciar_db()
