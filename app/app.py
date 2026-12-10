@@ -71,7 +71,7 @@ PAGINA = """
   <h1>🛒 Tienda Mass</h1>
   <span class="badge">Carrito: {{ cantidad }}</span>
 </header>
-<div class="banner">Productos de primera necesidad al mejor precio</div>
+<div class="banner">¡Ofertas de la semana en Tienda Mass!</div>
 <div class="contenedor">
   <div class="catalogo">
     <h2>Catálogo</h2>
